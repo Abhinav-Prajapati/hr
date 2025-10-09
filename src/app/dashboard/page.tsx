@@ -2,6 +2,8 @@ import { redirect } from 'next/navigation'
 import { revalidatePath } from 'next/cache'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
+import { Button, Card, CardHeader, CardBody, Chip, Table, TableHeader, TableColumn, TableBody, TableRow, TableCell, Input, Textarea } from '@heroui/react'
+import { Avatar } from '@/components/Avatar'
 
 function getDayBounds(date: Date) {
   const start = new Date(date.getFullYear(), date.getMonth(), date.getDate())
@@ -185,151 +187,176 @@ export default async function DashboardPage() {
   })
 
   return (
-    <div className="mx-auto max-w-3xl space-y-8 p-6">
-      <div className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
-        <h1 className="text-2xl font-semibold text-slate-900">Welcome back{user.name ? `, ${user.name}` : ''}</h1>
-        <p className="mt-2 text-sm text-slate-600">
-          Base salary: <span className="font-medium text-slate-900">₹{user.baseSalary.toLocaleString('en-IN')}</span>
-        </p>
-      </div>
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 p-6">
+      <div className="mx-auto max-w-7xl space-y-6">
+        <Card className="border-2 border-purple-200">
+          <CardBody className="p-6">
+            <div className="flex items-center gap-4">
+              <Avatar name={user.name || ''} size="lg" />
+              <div>
+                <h1 className="text-2xl font-bold text-slate-900">Welcome back{user.name ? `, ${user.name}` : ''}!</h1>
+                <p className="mt-1 text-sm text-slate-600">
+                  Base salary: <span className="font-semibold text-purple-600">₹{user.baseSalary.toLocaleString('en-IN')}</span>
+                </p>
+              </div>
+            </div>
+          </CardBody>
+        </Card>
 
-      <div className="grid gap-6 md:grid-cols-2">
-        <form action={clockIn} className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="text-lg font-semibold text-slate-900">Clock In</h2>
-          <p className="mt-2 text-sm text-slate-600">
-            {canClockIn ? 'Start your workday by clocking in.' : 'You have already clocked in today.'}
-          </p>
-          <button
-            type="submit"
-            disabled={!canClockIn}
-            className="mt-4 w-full rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:bg-slate-300"
-          >
-            Clock In
-          </button>
-        </form>
+        <div className="grid gap-6 md:grid-cols-2">
+          <Card>
+            <CardHeader className="flex flex-col items-start gap-1 pb-0">
+              <h2 className="text-lg font-semibold">Clock In</h2>
+            </CardHeader>
+            <CardBody>
+              <p className="mb-4 text-sm text-slate-600">
+                {canClockIn ? 'Start your workday by clocking in.' : 'You have already clocked in today.'}
+              </p>
+              <form action={clockIn}>
+                <Button
+                  type="submit"
+                  color="primary"
+                  size="lg"
+                  className="w-full"
+                  isDisabled={!canClockIn}
+                >
+                  Clock In
+                </Button>
+              </form>
+            </CardBody>
+          </Card>
 
-        <form action={clockOut} className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="text-lg font-semibold text-slate-900">Clock Out</h2>
-          <p className="mt-2 text-sm text-slate-600">
-            {canClockOut
-              ? 'Wrap up your day by clocking out.'
-              : todayAttendance
-                ? 'You have already clocked out for today.'
-                : 'Clock in before clocking out.'}
-          </p>
-          <button
-            type="submit"
-            disabled={!canClockOut}
-            className="mt-4 w-full rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-500 disabled:cursor-not-allowed disabled:bg-slate-300"
-          >
-            Clock Out
-          </button>
-        </form>
-      </div>
+          <Card>
+            <CardHeader className="flex flex-col items-start gap-1 pb-0">
+              <h2 className="text-lg font-semibold">Clock Out</h2>
+            </CardHeader>
+            <CardBody>
+              <p className="mb-4 text-sm text-slate-600">
+                {canClockOut
+                  ? 'Wrap up your day by clocking out.'
+                  : todayAttendance
+                    ? 'You have already clocked out for today.'
+                    : 'Clock in before clocking out.'}
+              </p>
+              <form action={clockOut}>
+                <Button
+                  type="submit"
+                  color="success"
+                  size="lg"
+                  className="w-full"
+                  isDisabled={!canClockOut}
+                >
+                  Clock Out
+                </Button>
+              </form>
+            </CardBody>
+          </Card>
+        </div>
 
-      <div className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 className="text-lg font-semibold text-slate-900">Recent Attendance</h2>
-        <table className="mt-4 w-full table-auto text-left text-sm">
-          <thead className="border-b border-slate-200 text-slate-500">
-            <tr>
-              <th className="py-2 font-medium">Date</th>
-              <th className="py-2 font-medium">Clock In</th>
-              <th className="py-2 font-medium">Clock Out</th>
-            </tr>
-          </thead>
-          <tbody>
-            {recentAttendance.length === 0 ? (
-              <tr>
-                <td className="py-4 text-slate-500" colSpan={3}>
-                  No attendance records yet.
-                </td>
-              </tr>
-            ) : (
-              recentAttendance.map((record: AttendanceRecord) => (
-                <tr key={record.id} className="border-b border-slate-100 last:border-0">
-                  <td className="py-2 text-slate-900">{dateFormatter.format(record.date)}</td>
-                  <td className="py-2 text-slate-600">
-                    {record.clockIn ? timeFormatter.format(record.clockIn) : '--'}
-                  </td>
-                  <td className="py-2 text-slate-600">
-                    {record.clockOut ? timeFormatter.format(record.clockOut) : '--'}
-                  </td>
-                </tr>
-              ))
-            )}
-          </tbody>
-        </table>
-      </div>
+        <Card>
+          <CardHeader>
+            <h2 className="text-lg font-semibold">Recent Attendance</h2>
+          </CardHeader>
+          <CardBody>
+            <Table aria-label="Recent attendance records">
+              <TableHeader>
+                <TableColumn>DATE</TableColumn>
+                <TableColumn>CLOCK IN</TableColumn>
+                <TableColumn>CLOCK OUT</TableColumn>
+              </TableHeader>
+              <TableBody emptyContent="No attendance records yet.">
+                {recentAttendance.map((record: AttendanceRecord) => (
+                  <TableRow key={record.id}>
+                    <TableCell>{dateFormatter.format(record.date)}</TableCell>
+                    <TableCell>
+                      {record.clockIn ? timeFormatter.format(record.clockIn) : '--'}
+                    </TableCell>
+                    <TableCell>
+                      {record.clockOut ? timeFormatter.format(record.clockOut) : '--'}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </CardBody>
+        </Card>
 
-      <div className="grid gap-6 lg:grid-cols-[2fr_3fr]">
-        <form action={requestLeave} className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="text-lg font-semibold text-slate-900">Request Leave</h2>
-          <div className="mt-4 grid gap-4">
-            <label className="flex flex-col gap-2 text-sm font-medium text-slate-700">
-              Start Date
-              <input
-                type="date"
-                name="startDate"
-                required
-                className="rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
-              />
-            </label>
-            <label className="flex flex-col gap-2 text-sm font-medium text-slate-700">
-              End Date
-              <input
-                type="date"
-                name="endDate"
-                required
-                className="rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
-              />
-            </label>
-            <label className="flex flex-col gap-2 text-sm font-medium text-slate-700">
-              Reason
-              <textarea
-                name="reason"
-                rows={4}
-                required
-                className="rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
-                placeholder="Briefly describe your leave request"
-              />
-            </label>
-          </div>
-          <button
-            type="submit"
-            className="mt-4 w-full rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-500"
-          >
-            Submit Request
-          </button>
-        </form>
+        <div className="grid gap-6 lg:grid-cols-[2fr_3fr]">
+          <Card>
+            <CardHeader>
+              <h2 className="text-lg font-semibold">Request Leave</h2>
+            </CardHeader>
+            <CardBody>
+              <form action={requestLeave} className="space-y-4">
+                <Input
+                  type="date"
+                  name="startDate"
+                  label="Start Date"
+                  labelPlacement="outside"
+                  placeholder="Select start date"
+                  isRequired
+                />
+                <Input
+                  type="date"
+                  name="endDate"
+                  label="End Date"
+                  labelPlacement="outside"
+                  placeholder="Select end date"
+                  isRequired
+                />
+                <Textarea
+                  name="reason"
+                  label="Reason"
+                  labelPlacement="outside"
+                  placeholder="Briefly describe your leave request"
+                  minRows={4}
+                  isRequired
+                />
+                <Button type="submit" color="secondary" size="lg" className="w-full">
+                  Submit Request
+                </Button>
+              </form>
+            </CardBody>
+          </Card>
 
-        <div className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="text-lg font-semibold text-slate-900">Leave History</h2>
-          <div className="mt-4 space-y-4">
-            {leaveRequests.length === 0 ? (
-              <p className="text-sm text-slate-500">No leave requests submitted yet.</p>
-            ) : (
-              leaveRequests.map((leave: LeaveRecord) => (
-                <div key={leave.id} className="rounded-md border border-slate-200 p-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-sm font-medium text-slate-900">
-                      {dateFormatter.format(leave.startDate)} – {dateFormatter.format(leave.endDate)}
-                    </p>
-                    <span
-                      className={`rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide ${leave.status === 'APPROVED'
-                          ? 'bg-emerald-100 text-emerald-700'
-                          : leave.status === 'REJECTED'
-                            ? 'bg-rose-100 text-rose-700'
-                            : 'bg-amber-100 text-amber-700'
-                        }`}
-                    >
-                      {leave.status}
-                    </span>
-                  </div>
-                  <p className="mt-2 text-sm text-slate-600">{leave.reason}</p>
-                </div>
-              ))
-            )}
-          </div>
+          <Card>
+            <CardHeader>
+              <h2 className="text-lg font-semibold">Leave History</h2>
+            </CardHeader>
+            <CardBody>
+              <div className="space-y-4">
+                {leaveRequests.length === 0 ? (
+                  <p className="text-sm text-slate-500">No leave requests submitted yet.</p>
+                ) : (
+                  leaveRequests.map((leave: LeaveRecord) => (
+                    <Card key={leave.id} className="shadow-sm">
+                      <CardBody className="p-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <p className="text-sm font-medium text-slate-900">
+                            {dateFormatter.format(leave.startDate)} – {dateFormatter.format(leave.endDate)}
+                          </p>
+                          <Chip
+                            color={
+                              leave.status === 'APPROVED'
+                                ? 'success'
+                                : leave.status === 'REJECTED'
+                                  ? 'danger'
+                                  : 'warning'
+                            }
+                            variant="flat"
+                            size="sm"
+                          >
+                            {leave.status}
+                          </Chip>
+                        </div>
+                        <p className="mt-2 text-sm text-slate-600">{leave.reason}</p>
+                      </CardBody>
+                    </Card>
+                  ))
+                )}
+              </div>
+            </CardBody>
+          </Card>
         </div>
       </div>
     </div>

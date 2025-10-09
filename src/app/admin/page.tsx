@@ -2,6 +2,8 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
+import { Button, Card, CardHeader, CardBody, Chip, Table, TableHeader, TableColumn, TableBody, TableRow, TableCell } from '@heroui/react'
+import { Avatar } from '@/components/Avatar'
 
 const MONTHS = [
   'January',
@@ -193,150 +195,169 @@ export default async function AdminDashboardPage() {
   })
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8 p-6">
-      <header className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
-        <h1 className="text-2xl font-semibold text-slate-900">Admin Control Center</h1>
-        <p className="mt-2 text-sm text-slate-600">Manage staff, leave requests, and payroll from one place.</p>
-      </header>
+    <div className="min-h-screen bg-linear-to-br from-blue-50 via-purple-50 to-pink-50 p-6">
+      <div className="mx-auto max-w-7xl space-y-6">
+        <Card className="border-2 border-purple-200">
+          <CardBody className="p-6">
+            <h1 className="text-2xl font-bold text-slate-900">Admin Control Center</h1>
+            <p className="mt-2 text-sm text-slate-600">Manage staff, leave requests, and payroll from one place.</p>
+          </CardBody>
+        </Card>
 
-      <section className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 className="text-lg font-semibold text-slate-900">Team Overview</h2>
-        <div className="mt-4 overflow-x-auto">
-          <table className="min-w-full text-left text-sm">
-            <thead className="border-b border-slate-200 text-slate-500">
-              <tr>
-                <th className="py-2 font-medium">Name</th>
-                <th className="py-2 font-medium">Email</th>
-                <th className="py-2 font-medium">Role</th>
-                <th className="py-2 font-medium">Base Salary</th>
-                <th className="py-2 font-medium">Payroll</th>
-              </tr>
-            </thead>
-            <tbody>
-              {users.map((user: UserRow) => (
-                <tr key={user.id} className="border-b border-slate-100 last:border-0">
-                  <td className="py-2 text-slate-900">{user.name ?? 'Unnamed'}</td>
-                  <td className="py-2 text-slate-600">{user.email}</td>
-                  <td className="py-2">
-                    <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold uppercase text-slate-700">
-                      {user.role}
-                    </span>
-                  </td>
-                  <td className="py-2 text-slate-900">{currencyFormatter.format(user.baseSalary)}</td>
-                  <td className="py-2">
-                    <form action={generatePayroll} className="flex flex-wrap items-center gap-2">
-                      <input type="hidden" name="userId" value={user.id} />
-                      <select
-                        name="month"
-                        defaultValue={currentMonth}
-                        className="rounded-md border border-slate-300 px-2 py-1 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
-                      >
-                        {MONTHS.map((month, index) => (
-                          <option key={month} value={index}>
-                            {month}
-                          </option>
-                        ))}
-                      </select>
-                      <input
-                        type="number"
-                        name="year"
-                        defaultValue={currentYear}
-                        className="w-20 rounded-md border border-slate-300 px-2 py-1 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
-                      />
-                      <button
-                        type="submit"
-                        className="rounded-md bg-blue-600 px-3 py-1 text-sm font-medium text-white transition hover:bg-blue-500"
-                      >
-                        Generate
-                      </button>
-                    </form>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+        <Card>
+          <CardHeader>
+            <h2 className="text-lg font-semibold">Team Overview</h2>
+          </CardHeader>
+          <CardBody>
+            <Table aria-label="Team members">
+              <TableHeader>
+                <TableColumn>MEMBER</TableColumn>
+                <TableColumn>EMAIL</TableColumn>
+                <TableColumn>ROLE</TableColumn>
+                <TableColumn>BASE SALARY</TableColumn>
+                <TableColumn>PAYROLL</TableColumn>
+              </TableHeader>
+              <TableBody>
+                {users.map((user: UserRow) => (
+                  <TableRow key={user.id}>
+                    <TableCell>
+                      <div className="flex items-center gap-2">
+                        <Avatar name={user.name || ''} size="sm" />
+                        <span>{user.name ?? 'Unnamed'}</span>
+                      </div>
+                    </TableCell>
+                    <TableCell>{user.email}</TableCell>
+                    <TableCell>
+                      <Chip color={user.role === 'ADMIN' ? 'secondary' : 'default'} variant="flat" size="sm">
+                        {user.role}
+                      </Chip>
+                    </TableCell>
+                    <TableCell className="font-medium">{currencyFormatter.format(user.baseSalary)}</TableCell>
+                    <TableCell>
+                      <form action={generatePayroll} className="flex items-center gap-2">
+                        <input type="hidden" name="userId" value={user.id} />
+                        <select
+                          name="month"
+                          defaultValue={currentMonth}
+                          className="rounded-md border border-slate-300 px-2 py-1 text-xs"
+                        >
+                          {MONTHS.map((month, index) => (
+                            <option key={month} value={index}>
+                              {month.slice(0, 3)}
+                            </option>
+                          ))}
+                        </select>
+                        <input
+                          type="number"
+                          name="year"
+                          defaultValue={currentYear}
+                          className="w-16 rounded-md border border-slate-300 px-2 py-1 text-xs"
+                        />
+                        <Button type="submit" color="primary" size="sm">
+                          Generate
+                        </Button>
+                      </form>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </CardBody>
+        </Card>
 
-      <section className="grid gap-6 lg:grid-cols-2">
-        <div className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="text-lg font-semibold text-slate-900">Pending Leave Requests</h2>
-          <div className="mt-4 space-y-4">
-            {pendingLeaves.length === 0 ? (
-              <p className="text-sm text-slate-500">No pending leave requests at the moment.</p>
-            ) : (
-              pendingLeaves.map((leave: LeaveRow) => (
-                <div key={leave.id} className="rounded-md border border-slate-200 p-4">
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div>
-                      <p className="text-sm font-semibold text-slate-900">{leave.user?.name ?? 'Employee'}</p>
-                      <p className="text-xs text-slate-500">{leave.user?.email}</p>
-                    </div>
-                    <p className="text-sm text-slate-700">
-                      {dateFormatter.format(leave.startDate)} – {dateFormatter.format(leave.endDate)}
-                    </p>
-                  </div>
-                  <p className="mt-3 text-sm text-slate-600">{leave.reason}</p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    <form action={approveLeave}>
-                      <input type="hidden" name="leaveId" value={leave.id} />
-                      <button
-                        type="submit"
-                        className="rounded-md bg-emerald-600 px-3 py-1 text-sm font-medium text-white transition hover:bg-emerald-500"
-                      >
-                        Approve
-                      </button>
-                    </form>
-                    <form action={rejectLeave}>
-                      <input type="hidden" name="leaveId" value={leave.id} />
-                      <button
-                        type="submit"
-                        className="rounded-md bg-rose-600 px-3 py-1 text-sm font-medium text-white transition hover:bg-rose-500"
-                      >
-                        Reject
-                      </button>
-                    </form>
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
-        </div>
+        <div className="grid gap-6 lg:grid-cols-2">
+          <Card>
+            <CardHeader>
+              <h2 className="text-lg font-semibold">Pending Leave Requests</h2>
+            </CardHeader>
+            <CardBody>
+              <div className="space-y-4">
+                {pendingLeaves.length === 0 ? (
+                  <p className="text-sm text-slate-500">No pending leave requests at the moment.</p>
+                ) : (
+                  pendingLeaves.map((leave: LeaveRow) => (
+                    <Card key={leave.id} className="shadow-sm">
+                      <CardBody className="p-4">
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <Avatar name={leave.user?.name || ''} size="sm" />
+                            <div>
+                              <p className="text-sm font-semibold text-slate-900">{leave.user?.name ?? 'Employee'}</p>
+                              <p className="text-xs text-slate-500">{leave.user?.email}</p>
+                            </div>
+                          </div>
+                          <p className="text-xs text-slate-600">
+                            {dateFormatter.format(leave.startDate)} – {dateFormatter.format(leave.endDate)}
+                          </p>
+                        </div>
+                        <p className="mt-3 text-sm text-slate-600">{leave.reason}</p>
+                        <div className="mt-4 flex gap-2">
+                          <form action={approveLeave}>
+                            <input type="hidden" name="leaveId" value={leave.id} />
+                            <Button type="submit" color="success" size="sm">
+                              Approve
+                            </Button>
+                          </form>
+                          <form action={rejectLeave}>
+                            <input type="hidden" name="leaveId" value={leave.id} />
+                            <Button type="submit" color="danger" size="sm">
+                              Reject
+                            </Button>
+                          </form>
+                        </div>
+                      </CardBody>
+                    </Card>
+                  ))
+                )}
+              </div>
+            </CardBody>
+          </Card>
 
-        <div className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="text-lg font-semibold text-slate-900">Recent Payroll Runs</h2>
-          <div className="mt-4 space-y-4">
-            {recentPayrolls.length === 0 ? (
-              <p className="text-sm text-slate-500">No payroll entries generated yet.</p>
-            ) : (
-              recentPayrolls.map((payroll: PayrollRow) => (
-                <div key={payroll.id} className="rounded-md border border-slate-200 p-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <p className="text-sm font-semibold text-slate-900">{payroll.user?.name ?? 'Employee'}</p>
-                      <p className="text-xs text-slate-500">{payroll.user?.email}</p>
-                    </div>
-                    <p className="text-sm text-slate-700">
-                      {payroll.month} {payroll.year}
-                    </p>
-                  </div>
-                  <div className="mt-3 flex items-center justify-between">
-                    <p className="text-sm font-medium text-slate-900">{currencyFormatter.format(payroll.amount)}</p>
-                    <span
-                      className={`rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide ${payroll.status === 'PAID'
-                          ? 'bg-emerald-100 text-emerald-700'
-                          : 'bg-slate-200 text-slate-700'
-                        }`}
-                    >
-                      {payroll.status}
-                    </span>
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
+          <Card>
+            <CardHeader>
+              <h2 className="text-lg font-semibold">Recent Payroll Runs</h2>
+            </CardHeader>
+            <CardBody>
+              <div className="space-y-4">
+                {recentPayrolls.length === 0 ? (
+                  <p className="text-sm text-slate-500">No payroll entries generated yet.</p>
+                ) : (
+                  recentPayrolls.map((payroll: PayrollRow) => (
+                    <Card key={payroll.id} className="shadow-sm">
+                      <CardBody className="p-4">
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <Avatar name={payroll.user?.name || ''} size="sm" />
+                            <div>
+                              <p className="text-sm font-semibold text-slate-900">{payroll.user?.name ?? 'Employee'}</p>
+                              <p className="text-xs text-slate-500">{payroll.user?.email}</p>
+                            </div>
+                          </div>
+                          <p className="text-xs text-slate-600">
+                            {payroll.month} {payroll.year}
+                          </p>
+                        </div>
+                        <div className="mt-3 flex items-center justify-between">
+                          <p className="text-sm font-semibold text-purple-600">
+                            {currencyFormatter.format(payroll.amount)}
+                          </p>
+                          <Chip
+                            color={payroll.status === 'PAID' ? 'success' : 'default'}
+                            variant="flat"
+                            size="sm"
+                          >
+                            {payroll.status}
+                          </Chip>
+                        </div>
+                      </CardBody>
+                    </Card>
+                  ))
+                )}
+              </div>
+            </CardBody>
+          </Card>
         </div>
-      </section>
+      </div>
     </div>
   )
 }
