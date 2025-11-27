@@ -16,20 +16,23 @@ export const authConfig: NextAuthConfig = {
         email: { label: 'Email', type: 'email', placeholder: 'you@example.com' },
         password: { label: 'Password', type: 'password' },
       },
-      async authorize(credentials: Record<string, string> | undefined) {
-        if (!credentials?.email || !credentials?.password) {
+      async authorize(credentials) {
+        const email = credentials?.email as string
+        const password = credentials?.password as string
+
+        if (!email || !password) {
           return null
         }
 
         const user = await prisma.user.findUnique({
-          where: { email: credentials.email },
+          where: { email },
         })
 
         if (!user) {
           return null
         }
 
-        const isValid = await bcrypt.compare(credentials.password, user.password)
+        const isValid = await bcrypt.compare(password, user.password)
 
         if (!isValid) {
           return null
@@ -39,22 +42,22 @@ export const authConfig: NextAuthConfig = {
           id: String(user.id),
           name: user.name,
           email: user.email,
-          role: user.role,
+          role: user.role as 'ADMIN' | 'EMPLOYEE',
         }
       },
     }),
   ],
   callbacks: {
-    async jwt({ token, user }: { token: JWT; user?: Record<string, unknown> | null }) {
+    async jwt({ token, user }) {
       if (user) {
-        token.role = (user as { role: string }).role
+        token.role = (user as any).role
       }
       return token
     },
     async session({ session, token }: { session: Session; token: JWT }) {
       if (session.user) {
         session.user.id = token.sub ?? ''
-        session.user.role = (token as { role?: string }).role ?? 'EMPLOYEE'
+        session.user.role = (token as any).role ?? 'EMPLOYEE'
       }
       return session
     },

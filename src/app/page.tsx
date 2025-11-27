@@ -44,26 +44,30 @@ export default function Home() {
   ]
 
   return (
-    <div className="min-h-screen">
-      <section className="relative overflow-hidden bg-linear-to-br from-blue-600 via-purple-600 to-pink-600 text-white">
-        <div className="absolute inset-0 bg-black/10"></div>
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32">
-          <div className="text-center">
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-6">
-              <span className="block">Local-First</span>
-              <span className="block bg-linear-to-r from-yellow-200 to-pink-200 bg-clip-text text-transparent">
-                HR Management
+    <div className="min-h-screen bg-slate-50">
+      {/* Hero Section */}
+      <section className="relative overflow-hidden bg-white">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-indigo-100 via-slate-50 to-white opacity-70"></div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-24 sm:pt-40 sm:pb-32">
+          <div className="text-center max-w-4xl mx-auto">
+            <div className="inline-flex items-center rounded-full px-3 py-1 text-sm font-medium text-indigo-600 bg-indigo-50 border border-indigo-100 mb-8">
+              <span>🚀 Local-First HR Management</span>
+            </div>
+            <h1 className="text-5xl sm:text-7xl font-bold tracking-tight text-slate-900 mb-8 leading-tight">
+              Manage your team with <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">
+                confidence and speed
               </span>
             </h1>
-            <p className="mt-6 text-xl sm:text-2xl text-blue-100 max-w-3xl mx-auto">
-              Manage attendance, leaves, and payroll effortlessly. Built for modern teams with privacy and speed in mind.
+            <p className="mt-6 text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
+              A privacy-focused, local-first HR solution. Track attendance, manage leaves, and process payroll without your data ever leaving your device.
             </p>
             <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
               <Button
                 as={Link}
                 href="/sign-in"
                 size="lg"
-                className="bg-white text-purple-600 font-semibold px-8 hover:bg-gray-100"
+                className="bg-slate-900 text-white font-semibold px-8 h-12 rounded-full shadow-lg shadow-slate-900/20 hover:bg-slate-800 transition-all"
               >
                 Get Started
               </Button>
@@ -72,7 +76,7 @@ export default function Home() {
                 href="/sign-in"
                 size="lg"
                 variant="bordered"
-                className="border-white text-white font-semibold px-8 hover:bg-white/10"
+                className="border-slate-200 text-slate-700 font-semibold px-8 h-12 rounded-full hover:bg-slate-50 transition-all"
               >
                 Sign In
               </Button>
@@ -81,14 +85,15 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-24 bg-linear-to-br from-gray-50 to-gray-100">
+      {/* Features Section */}
+      <section className="py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
               Everything You Need
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              A complete HR management solution designed for simplicity and efficiency.
+            <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+              A complete suite of tools designed for modern teams who value privacy and efficiency.
             </p>
           </div>
 
@@ -98,16 +103,16 @@ export default function Home() {
               return (
                 <Card
                   key={index}
-                  className="border-2 border-transparent hover:border-purple-500 transition-all duration-300 hover:shadow-xl"
+                  className="border border-slate-200 bg-white shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
                 >
                   <CardBody className="p-8">
-                    <div className="w-12 h-12 bg-linear-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center mb-4">
-                      <Icon className="w-6 h-6 text-white" />
+                    <div className="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center mb-6">
+                      <Icon className="w-6 h-6 text-indigo-600" />
                     </div>
-                    <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                    <h3 className="text-xl font-bold text-slate-900 mb-3">
                       {feature.title}
                     </h3>
-                    <p className="text-gray-600">
+                    <p className="text-slate-600 leading-relaxed">
                       {feature.description}
                     </p>
                   </CardBody>
@@ -118,46 +123,46 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-linear-to-br from-purple-600 via-pink-600 to-red-600 text-white">
-        <div className="absolute inset-0 bg-black/10"></div>
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
-          <div className="text-center">
-            <h2 className="text-4xl sm:text-5xl font-bold mb-6">
-              Ready to Transform Your HR?
-            </h2>
-            <p className="text-xl text-pink-100 mb-10 max-w-2xl mx-auto">
-              Join teams who trust our local-first approach to HR management.
-            </p>
-            <Button
-              as={Link}
-              href="/sign-in"
-              size="lg"
-              className="bg-white text-purple-600 font-semibold px-12 hover:bg-gray-100"
-            >
-              Start Now
-            </Button>
-          </div>
+      {/* CTA Section */}
+      <section className="relative overflow-hidden bg-slate-900 py-24">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-indigo-900/40 via-slate-900 to-slate-900"></div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl sm:text-5xl font-bold text-white mb-6">
+            Ready to transform your HR?
+          </h2>
+          <p className="text-xl text-slate-300 mb-10 max-w-2xl mx-auto">
+            Join the future of local-first software. Secure, fast, and reliable.
+          </p>
+          <Button
+            as={Link}
+            href="/sign-in"
+            size="lg"
+            className="bg-white text-slate-900 font-bold px-12 h-14 rounded-full hover:bg-indigo-50 transition-all"
+          >
+            Start Now
+          </Button>
         </div>
       </section>
 
-      <footer className="bg-gray-900 text-gray-300">
+      {/* Footer */}
+      <footer className="bg-white border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="text-center">
-            <h3 className="text-2xl font-bold text-white mb-2">HR Management</h3>
-            <p className="text-gray-400 mb-6">Local-first, privacy-focused, lightning fast</p>
-            <div className="flex justify-center gap-8 mb-8">
-              <Link href="/sign-in" className="hover:text-white transition-colors">
-                Sign In
-              </Link>
-              <Link href="/dashboard" className="hover:text-white transition-colors">
-                Dashboard
-              </Link>
-              <Link href="/admin" className="hover:text-white transition-colors">
-                Admin
-              </Link>
+          <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center">
+                <span className="text-white font-bold">H</span>
+              </div>
+              <span className="font-bold text-slate-900 text-lg">HR System</span>
             </div>
-            <p className="text-sm text-gray-500">
-              © {new Date().getFullYear()} HR Management System. Built with Next.js 16 & Hero UI.
+
+            <div className="flex gap-8 text-sm font-medium text-slate-600">
+              <Link href="/sign-in" className="hover:text-indigo-600 transition-colors">Sign In</Link>
+              <Link href="/dashboard" className="hover:text-indigo-600 transition-colors">Dashboard</Link>
+              <Link href="/admin" className="hover:text-indigo-600 transition-colors">Admin</Link>
+            </div>
+
+            <p className="text-sm text-slate-500">
+              © {new Date().getFullYear()} HR System. All rights reserved.
             </p>
           </div>
         </div>

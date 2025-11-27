@@ -1,9 +1,7 @@
 import { NextResponse } from 'next/server'
-import type { NextRequest } from 'next/server'
-import type { NextRequestWithAuth } from 'next-auth/middleware'
 import { auth } from '@/lib/auth'
 
-export default auth((req: NextRequestWithAuth | NextRequest) => {
+export default auth((req) => {
   const { nextUrl } = req
   const isAdminRoute = nextUrl.pathname.startsWith('/admin')
   const isDashboardRoute = nextUrl.pathname.startsWith('/dashboard')
