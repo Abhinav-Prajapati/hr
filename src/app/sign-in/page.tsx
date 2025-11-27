@@ -14,24 +14,21 @@ export default async function SignInPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-50 p-6">
-      <div className="w-full max-w-md space-y-8">
+    <main className="flex min-h-screen items-center justify-center bg-linear-to-br from-blue-50 via-purple-50 to-pink-50 p-6">
+      <div className="w-full max-w-md space-y-6">
         <div className="text-center">
-          <div className="mx-auto w-12 h-12 bg-indigo-600 rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-indigo-600/20">
-            <span className="text-white font-bold text-xl">H</span>
-          </div>
-          <h1 className="text-3xl font-bold text-slate-900 tracking-tight">
-            Welcome back
+          <h1 className="mb-2 text-4xl font-bold bg-linear-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+            HR System
           </h1>
-          <p className="mt-2 text-sm text-slate-600">
-            Sign in to your account to continue
+          <p className="text-sm text-default-500">
+            Local-first employee management
           </p>
         </div>
 
         <SignInForm />
 
-        <p className="text-center text-sm text-slate-500">
-          <Link href="/" className="font-medium text-indigo-600 hover:text-indigo-500 transition-colors">
+        <p className="text-center text-xs text-default-400">
+          <Link href="/" className="text-primary hover:underline">
             ← Back to home
           </Link>
         </p>

@@ -12,7 +12,7 @@ export function Avatar({ name, size = 'md', className }: AvatarProps) {
 
     const parts = fullName.trim().split(/\s+/)
     if (parts.length === 1) {
-      return parts[0].substring(0, 2).toUpperCase()
+      return parts[0].charAt(0).toUpperCase()
     }
 
     return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase()
@@ -24,11 +24,11 @@ export function Avatar({ name, size = 'md', className }: AvatarProps) {
     <HeroUIAvatar
       name={initials}
       size={size}
-      className={`ring-2 ring-white shadow-sm ${className}`}
+      className={className}
       showFallback
       classNames={{
-        base: 'bg-gradient-to-br from-indigo-500 to-purple-600',
-        name: 'text-white font-bold text-sm tracking-wide',
+        base: 'bg-gradient-to-br from-blue-500 to-purple-600',
+        name: 'text-white font-semibold',
       }}
     />
   )

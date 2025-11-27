@@ -38,45 +38,34 @@ export default function SignInForm() {
   }
 
   return (
-    <Card className="w-full bg-white border border-slate-200 shadow-xl shadow-slate-200/50">
-      <CardBody className="p-8 gap-6">
-        <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+    <Card className="w-full max-w-md">
+      <CardHeader className="flex flex-col items-start gap-1 px-6 pt-6">
+        <h1 className="text-2xl font-bold">Welcome Back</h1>
+        <p className="text-sm text-default-500">Sign in to access your dashboard</p>
+      </CardHeader>
+      <CardBody className="gap-4 px-6 pb-6">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <Input
             type="email"
             label="Email"
-            labelPlacement="outside"
             placeholder="you@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             isRequired
             variant="bordered"
-            classNames={{
-              inputWrapper: "bg-white border-slate-200 hover:border-slate-300 focus-within:!border-indigo-500",
-              label: "text-slate-700 font-medium",
-            }}
           />
           <Input
             type="password"
             label="Password"
-            labelPlacement="outside"
             placeholder="Enter your password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             isRequired
             variant="bordered"
-            classNames={{
-              inputWrapper: "bg-white border-slate-200 hover:border-slate-300 focus-within:!border-indigo-500",
-              label: "text-slate-700 font-medium",
-            }}
           />
 
           {error && (
-            <div className="p-3 rounded-lg bg-red-50 border border-red-100 text-sm text-red-600 flex items-center gap-2">
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              {error}
-            </div>
+            <p className="text-sm text-danger">{error}</p>
           )}
 
           <Button
@@ -84,7 +73,7 @@ export default function SignInForm() {
             color="primary"
             size="lg"
             isLoading={isSubmitting}
-            className="w-full bg-indigo-600 hover:bg-indigo-700 font-semibold shadow-lg shadow-indigo-600/20"
+            className="w-full"
           >
             {isSubmitting ? 'Signing in...' : 'Sign in'}
           </Button>
